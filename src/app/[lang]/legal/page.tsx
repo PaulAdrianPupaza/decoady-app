@@ -6,7 +6,11 @@ import PageIntro from "@/components/PageIntro";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const t = getDictionary(lang).meta;
-  return pageMetadata({ lang, path: "/legal", title: t.legalTitle, description: t.legalDescription });
+  return {
+    ...pageMetadata({ lang, path: "/legal", title: t.legalTitle, description: t.legalDescription }),
+    // Texto legal sin valor en buscadores: Google lo marcaba como duplicado entre idiomas
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function LegalPage({ params }: { params: Promise<{ lang: Locale }> }) {

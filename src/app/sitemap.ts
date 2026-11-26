@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/proyectos", priority: 0.8 },
     ...projects.map((p) => ({ path: `/proyectos/${p.slug}`, priority: 0.7 })),
     { path: "/contacto", priority: 0.8 },
-    { path: "/legal", priority: 0.2 },
   ];
 
   const lastModified = new Date();
